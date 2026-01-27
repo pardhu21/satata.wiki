@@ -1,0 +1,1 @@
+Page to show design of ai insights
