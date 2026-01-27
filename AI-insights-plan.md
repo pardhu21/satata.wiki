@@ -20,3 +20,6 @@
 
 ## Insights for older activities
 * No plan at present
+
+## Future plans
+* Use time series to predict future times (may be 🤷‍♂️🤷‍♂️🤷‍♂️🤷‍♂️)
