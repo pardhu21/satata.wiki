@@ -1,5 +1,4 @@
 # AI insights planned design document
-
 ## Design
 * Average value of activities separated based on effort and other factors will be saved in database
 * When each activity is added, delta to existing average is calculated as saved
@@ -17,6 +16,8 @@
 * These delta values will be sent to an llm to create user readable insights
 * Average of updated by taking new activities (existing + new_activity_value / sum + 1)
 * In future if ever new insights are to be created, it will be based on delta values calculated at the activity creation
+
+![alt](url)
 
 ## Insights for older activities
 * No plan at present
