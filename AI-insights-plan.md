@@ -26,7 +26,7 @@
 
 - When new user is created default rules will be added for the new user.
 - The default values will be picked up from activity types utils dynamicaly
-- Same function is being for intial migrations as well
+- Same function is being for intial [migrations](#migrations) as well
 
 ## Insights for older activities
 
@@ -35,7 +35,7 @@
 
 ## Database tables design
 
-- OUTDATED
+- **OUTDATED**
 
 ![DB Design](images/ai_insgihts_db_design.png)
 
@@ -49,7 +49,8 @@
 
 ## Todo
 
-- When acitivity is deleted update the averages according to it
+- **Unit tests**
+- Insights for older activies, place the option somewhere in the UI
 - UI for user to be able to change default values for the rules for each activity
 
 ## Future plans
