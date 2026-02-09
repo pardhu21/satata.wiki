@@ -4,14 +4,15 @@
 
 - Average value of activities separated based on effort and other factors will be saved in database
 - When each activity is added, delta to existing average is calculated as saved
-- Based on this delta values, an llm of choice will create readable insights
+- Based on this delta values, an llm of choice will create readable insights (For now only supporting openai, you can set OPENAI_API_KEY in env)
 
 ## Rules
 
-- To separate activities, few rules will be set in place
+- To separate activities into different categories such as recovery, easy and more, few rules will be set in place
 - For example, distance, HR intensity, elevation gain and loss
-- Values for these parameters will be set by default but user/admin can change these rules for the server/admin specific (yet to decide to keep to user specific or not)
-- So based on the set values activities will be separated into different efforts
+- Values for these parameters will be set by default, you can change this values in the utils file in user_category_rules for server before running the migrations (else change in database), or user specfic in database for now.
+- Infuture changes will be made in UI to user can see and change the rules specfic to them.
+- So based on the set values activities will be separated into different efforts.
 
 ## New activity flow
 
@@ -21,13 +22,27 @@
 - Average of updated by taking new activities (existing + new_activity_value / sum + 1)
 - In future if ever new insights are to be created, it will be based on delta values calculated at the activity creation
 
+## Insights for older activities
+
+- A function is being developed which will create insights for older activies in order
+- How and where to put place the option to show is yet to be decided
+
 ## Database tables design
+
+- OUTDATED
 
 ![DB Design](images/ai_insgihts_db_design.png)
 
-## Insights for older activities
+## Migrations
+- Few set of data insert migraions are added for this feature
+- Migration to insert activity types, orginally they are only maintained in the utils, still mainted in the utils but the migration will pick up the utils file and dynamically insert types into the table
+- If ever new activity type is added after new migration, it need to be added into the database manually
+- Same logic with activity categories and default rules, they are mainted in the utils to maintain uniformity in the design, so if changes are made to either of these, a manual change need to be made in the database
+- If things were just added, make executed in migration_satata table  false and restart server, default migrations will take values from utils and will add new ones (it wont delete things, if edits were made, it will simply add new ones)
 
-- No plan at present
+## Todo
+- When new user is created, insert default rules for the user, !imp
+- UI for user to be able to change default values for the rules for each activity
 
 ## Future plans
 
