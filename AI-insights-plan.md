@@ -1,26 +1,32 @@
 # AI insights planned design document
 
-## Design
+## High Level Design
 
-- Average value of activities separated based on effort and other factors will be saved in database
-- When each activity is added, delta to existing average is calculated as saved
+- Average values of paramters of activities categorised based on effort and other factors will be saved in database specific to user, activity type and activity category
+- When an activity is added, delta to existing average is calculated as saved
 - Based on this delta values, an llm of choice will create readable insights (For now only supporting openai, you can set OPENAI_API_KEY in env)
 
 ## Rules
 
-- To separate activities into different categories such as recovery, easy and more, few rules will be set in place
+- To categorise activities into different categories such as recovery, easy and more, few rules will be set in place
 - For example, distance, HR intensity, elevation gain and loss
-- Values for these parameters will be set by default, you can change this values in the utils file in user_category_rules for server before running the migrations (else change in database), or user specfic in database for now.
+- Values for these parameters are set by default, you can change this values in the utils file in user_category_rules for server before running the migrations (else change in database), or user specfic in database for now.
 - Infuture changes will be made in UI to user can see and change the rules specfic to them.
 - So based on the set values activities will be separated into different efforts.
 
 ## New activity flow
 
-- When new activity is added, based on existing rules activity will be assigned a category
-- A delta of parameter values is calculated with existing average values for similar category and saved in database
-- These delta values will be sent to an llm to create user readable insights
-- Average of updated by taking new activities (existing + new_activity_value / sum + 1)
+- When new activity is added, based on existing rules, activity will be assigned a category
+- A delta of parameter values is calculated with existing average values for matching category and saved in database
+- These delta values will be sent to an llm along with structure and few examples (few shot prompting) to create user readable insights
+- If required you can change the format and example or the entire prompt in activity_ai_insights.utils
+- Average is updated by taking new activity values (existing + new_activity_value / sum + 1)
 - In future if ever new insights are to be created, it will be based on delta values calculated at the activity creation
+
+## When activity is deleted
+
+- When an activity is deleted, the averages are updated according to it.
+- existing - activity_value / sum - 1
 
 ## New user flow
 
