@@ -55,7 +55,7 @@
 
 ## Todo
 - Add option to enable and disable AI insights
-- Add support for multiple vendors and local llms
+- Add support for multiple vendors and local LLMS
 - **Unit tests**
 - Insights for older activies, place the option somewhere in the UI
 - UI for user to be able to change default values for the rules for each activity
