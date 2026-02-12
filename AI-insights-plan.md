@@ -54,7 +54,8 @@
 - If things were just added, make executed in migration_satata table false and restart server, default migrations will take values from utils and will add new ones (it wont delete things, if edits were made, it will simply add new ones)
 
 ## Todo
-
+- Add option to enable and disable AI insights
+- Add support for multiple vendors and local llms
 - **Unit tests**
 - Insights for older activies, place the option somewhere in the UI
 - UI for user to be able to change default values for the rules for each activity
